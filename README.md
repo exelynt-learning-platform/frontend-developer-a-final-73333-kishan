@@ -24,18 +24,19 @@ A responsive Employee Management app built with **React**, **Redux Toolkit**, **
 |---------------------|------------------------------------------|
 | UI framework        | React 18                                 |
 | State management    | Redux Toolkit (`createSlice`, `createAsyncThunk`) |
-| Routing             | React Router v6                          |
+| Routing             | React Router v7                          |
 | UI component library| Material UI (MUI) v5                     |
 | HTTP client         | Axios                                    |
-| Testing             | Jest + React Testing Library             |
+| Build tool          | Vite                                     |
+| Testing             | Vitest + React Testing Library           |
 
 ## Getting Started
 
 ```bash
 npm install
-npm start          # runs the app on http://localhost:3000
-npm test           # runs the unit test suite in watch mode
-npm run test:ci     # runs the full suite once with coverage
+npm start          # runs the app on http://localhost:5173
+npm test           # runs the full unit test suite once
+npm run test:watch # runs the unit test suite in watch mode
 ```
 
 ### Configuring the API
@@ -50,7 +51,7 @@ To point at a different mock server (e.g. a local `json-server`), create a
 `.env` file in the project root:
 
 ```
-REACT_APP_API_BASE_URL=http://localhost:4000/api/v1
+VITE_API_BASE_URL=http://localhost:4000/api/v1
 ```
 
 ## Project Structure
@@ -79,17 +80,17 @@ src/
       EmployeeTable.jsx
       EmployeeSearchBar.jsx
       EmployeeForm.jsx
-      *.test.js
+      *.test.jsx
   pages/                  # "Smart" components: connect to Redux, own logic
     EmployeeListPage.jsx
     EmployeeFormPage.jsx
-    EmployeeListPage.test.js
+    EmployeeListPage.test.jsx
   utils/
     validation.js         # Framework-agnostic form validation rules
     validation.test.js
   App.jsx                 # Routing + layout shell
   theme.js
-  index.js
+  index.jsx
   test-utils.jsx          # Test render helper (Provider + Router wrapper)
 ```
 
